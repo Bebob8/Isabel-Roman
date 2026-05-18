@@ -695,7 +695,47 @@ footer {
   .hero-h1 { font-size: 26px; }
   .section-title { font-size: 22px; }
 }
+.ml-embedded {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.ml-embedded input[type="email"] {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+.ml-embedded button {
+  width: 100%;
+  padding: 15px;
+  background: #d4a017;
+  color: #1a3d2b;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ml-embedded button:hover {
+  background: #fcd34d;
+}
 </style>
+<!-- MailerLite Universal -->
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2359053');
+</script>
+<!-- End MailerLite Universal -->
 </head>
 <body>
 
@@ -725,7 +765,7 @@ footer {
       <p class="hero-sub">Through private 1:1 virtual lessons, you'll learn the essential grammar in a fun, practical way — and start having real conversations much faster than you think.</p>
       <div class="hero-btns">
         <a class="btn-primary" href="https://wa.me/17824095620?text=Hi%20Isabel!%20I'd%20like%20to%20book%20my%20free%20trial%20Spanish%20class." target="_blank">Book your free trial →</a>
-        <a class="btn-ghost" href="#methodology">See my method</a>
+        <a class="btn-ghost" href="#free-guide">Get your free guide 🇨🇴</a>
         <a class="btn-ghost" href="#test">Take the placement test →</a>
       </div>
       <div class="hero-stats">
@@ -890,6 +930,22 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- Lead Capture Section -->
+<section id="free-guide" style="background: #1a3d2b; padding: 80px 24px;">
+  <div style="max-width: 560px; margin: 0 auto; text-align: center;">
+    <p style="font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #6aab7e; margin-bottom: 12px;">FREE GIFT FOR YOU 🇨🇴</p>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); color: #ffffff; margin-bottom: 16px; line-height: 1.2;">
+      Get 50 Colombian slang words<br>before your first class
+    </h2>
+    <p style="font-size: 1rem; color: #a8d5b5; margin-bottom: 36px; line-height: 1.6;">
+      Real words from Medellín you won't find in any textbook.<br>
+      Drop your email and I'll send it instantly. Free.
+    </p>
+    <div class="ml-embedded" data-form="MSPKLm"></div>
+  </div>
+</section>
+<!-- End Lead Capture Section -->
 
 <!-- ── PLACEMENT TEST ── -->
 <section id="test">
