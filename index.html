@@ -745,6 +745,7 @@ footer {
   <a class="nav-brand" href="#hero">Isabel Roman</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
+    <li><a href="https://beacons.ai/isabelr9" target="_blank">Shop</a></li>
     <li><a href="#pain">Why it works</a></li>
     <li><a href="#methodology">My Method</a></li>
     <li><a href="#test">Placement Test</a></li>
@@ -915,7 +916,7 @@ footer {
         <div class="offer-card">
           <div class="offer-label">1:1 Online Lesson</div>
           <div class="offer-title">Private class with Isabel</div>
-          <div class="offer-sub">30 min · Video call · All levels welcome</div>
+          <div class="offer-sub">50 min · Video call · All levels welcome</div>
           <ul class="offer-includes">
             <li>Session tailored to your level and goals</li>
             <li>Practical grammar from the very first class</li>
@@ -1961,7 +1962,51 @@ function nextQ(e) {
   e.preventDefault();
   qIndex++;
   if (qIndex < QUESTIONS.length) { showQ(); }
-  else { showResult(); }
+  else { showEmailGate(); }
+}
+
+function showEmailGate() {
+  document.getElementById('testQuestion').style.display = 'none';
+  document.getElementById('testResult').style.display = 'block';
+  document.getElementById('testResult').innerHTML = `
+    <div style="text-align:center;padding:8px 0;">
+      <div style="font-size:44px;margin-bottom:16px;">🎯</div>
+      <h2 style="font-size:24px;font-weight:700;color:var(--blue);margin-bottom:12px;line-height:1.25;">Your results are ready!</h2>
+      <p style="font-size:15px;color:var(--soft);margin-bottom:28px;line-height:1.65;">Drop your email and I'll show you your CEFR level + a personalized tip for where you are right now.</p>
+      <input type="email" id="gateEmail" placeholder="your@email.com"
+        style="width:100%;padding:14px 16px;border:1.5px solid #dde3ed;border-radius:12px;font-size:15px;font-family:inherit;color:#1a2340;outline:none;box-sizing:border-box;margin-bottom:10px;transition:border-color .2s;"
+        onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='#dde3ed'" />
+      <p id="gateErr" style="color:#e74c3c;font-size:13px;font-weight:600;margin-bottom:10px;display:none;">Please enter a valid email.</p>
+      <button onclick="submitGateEmail()"
+        style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .15s;"
+        onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+        See my Spanish level →
+      </button>
+      <p style="margin-top:16px;">
+        <a href="#" onclick="showResult();return false;"
+          style="font-size:13px;color:var(--soft);text-decoration:none;border-bottom:1px solid #ccc;">
+          Skip — just show my results
+        </a>
+      </p>
+    </div>`;
+}
+
+async function submitGateEmail() {
+  const email = document.getElementById('gateEmail').value.trim();
+  const err   = document.getElementById('gateErr');
+  err.style.display = 'none';
+  if (!email || !email.includes('@')) {
+    err.style.display = 'block';
+    return;
+  }
+  try {
+    await fetch('https://assets.mailerlite.com/jsonp/2359053/forms/187834977205880709/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ 'fields[email]': email, 'ml-submit': '1', 'anticsrf': 'true' })
+    });
+  } catch(e) { /* silent — always show result */ }
+  showResult();
 }
 
 function showResult() {
