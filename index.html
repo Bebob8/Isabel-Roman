@@ -2170,5 +2170,49 @@ function restartTest() {
 })();
 </script>
 
+<!-- Floating Beacons Button -->
+<a href="https://beacons.ai/isabelr9" target="_blank" rel="noopener" id="beacons-fab" aria-label="Shop & Free Resources">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <path d="M16 10a4 4 0 01-8 0"/>
+  </svg>
+  <span>Shop</span>
+</a>
+
+<style>
+#beacons-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #E8635A;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 12px 18px 12px 14px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(232, 99, 90, 0.45);
+  z-index: 9999;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  letter-spacing: 0.2px;
+}
+#beacons-fab:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(232, 99, 90, 0.55);
+}
+#beacons-fab:active {
+  transform: scale(0.97);
+}
+@media (max-width: 480px) {
+  #beacons-fab span { display: none; }
+  #beacons-fab { padding: 14px; border-radius: 50%; }
+}
+</style>
+
 </body>
 </html>
